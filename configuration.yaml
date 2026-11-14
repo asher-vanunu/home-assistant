@@ -200,15 +200,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:restore"
 
-    - name: "Pool Arduino Nano Reset"
-      unique_id: pool_nano_reset_btn
-      command_topic: "pool/control/nano_reset/set"
-      payload_press: "PRESS"
-      availability_topic: "pool/status"
-      payload_available: "online"
-      payload_not_available: "offline"
-      icon: "mdi:restart"
-
     - name: "Pool ESP32 Reboot"
       unique_id: pool_esp32_reboot_btn
       command_topic: "pool/control/esp_reset/set"

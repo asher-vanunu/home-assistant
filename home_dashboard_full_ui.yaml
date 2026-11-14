@@ -152,8 +152,8 @@ views:
                 show_state: false
                 show_icon: true
               - type: custom:button-card
-                entity: script.twrt_wyrh_1
-                name: תאורת אוירה 1
+                entity: script.ambient_lighting_1
+                name: ערב טוב
                 icon: mdi:creation-outline
                 aspect_ratio: 1/1
                 tap_action:
@@ -192,15 +192,18 @@ views:
                   font-size: 20px !important;
                   font-weight: 900 !important;
                 }
-          - type: grid
+          - square: true
+            type: grid
             columns: 4
-            square: true
             cards:
               - type: custom:button-card
                 entity: light.home_entrence_inside
-                name: כניסה פנים
-                icon: mdi:door-open
+                name: כניסה.פ
+                icon: mdi:light
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -209,30 +212,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/entrance_in_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.home_entrence_inside', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.home_entrence_outside
-                name: כניסה חוץ
+                name: כניסה.ח
                 icon: mdi:coach-lamp
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -241,30 +265,50 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/entrance_out_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.home_entrence_outside', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.leaving_room_main
-                name: סלון ראשי
-                icon: mdi:ceiling-light
+                name: סלון
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -273,30 +317,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/living_room_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.leaving_room_main', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.living_room_spotlight
-                name: ספוטים סלון
+                name: סלון
                 icon: mdi:lightbulb-spot
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -305,30 +370,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/living_room_spotlight.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.living_room_spotlight', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.living_room_niche
-                name: אווירה נישה
-                icon: mdi:wall-sconce-flat
+                name: סלון
+                icon: mdi:globe-light-outline
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -337,30 +423,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/living_room_nisch_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.living_room_niche', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.kitchen_main
-                name: מטבח ראשי
+                name: מטבח
                 icon: mdi:ceiling-light-multiple
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -369,30 +476,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/kitchen_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.kitchen_main', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.kitchen_dining_area
                 name: פינת אוכל
-                icon: mdi:silverware-fork-knife
+                icon: mdi:ceiling-light-multiple
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -401,30 +529,210 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
                   - value: 'on'
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#f39c12'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/dining_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.kitchen_dining_area', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: light.kitchen_spotlight
-                name: ספוטים מטבח
+                name: מטבח
                 icon: mdi:lightbulb-spot
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/kitchen_spotlight.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.kitchen_spotlight', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.panoramic
+                name: פנורמי
+                icon: mdi:ceiling-light
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/living_room_panoramic_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.panoramic', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.parents
+                name: הורים
+                icon: mdi:ceiling-light
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/parents_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.parents', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.noam
+                name: נועם
+                icon: mdi:ceiling-light
+                aspect_ratio: 1/1
+                show_icon: true
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -437,10 +745,12 @@ views:
                   name:
                     - font-size: 13px
                     - font-weight: 600
+                    - color: '#ffffff'
                   state:
                     - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - color: '#dddddd'
+                  icon:
+                    - color: '#aaaaaa'
                 state:
                   - value: 'on'
                     styles:
@@ -452,6 +762,434 @@ views:
                         - color: '#1a1a1a'
                       state:
                         - color: '#555555'
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if is_state('light.noam', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.amit
+                name: עמית
+                icon: mdi:ceiling-light
+                aspect_ratio: 1/1
+                show_icon: true
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                    - background-color: rgba(255, 255, 255, 0.08)
+                  name:
+                    - font-size: 13px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                  state:
+                    - font-size: 11px
+                    - color: '#dddddd'
+                  icon:
+                    - color: '#aaaaaa'
+                state:
+                  - value: 'on'
+                    styles:
+                      card:
+                        - background-color: '#e4e6eb'
+                      icon:
+                        - color: '#f39c12'
+                      name:
+                        - color: '#1a1a1a'
+                      state:
+                        - color: '#555555'
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if is_state('light.amit', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.mmd
+                name: ממד
+                icon: mdi:ceiling-light
+                aspect_ratio: 1/1
+                show_icon: true
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                    - background-color: rgba(255, 255, 255, 0.08)
+                  name:
+                    - font-size: 13px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                  state:
+                    - font-size: 11px
+                    - color: '#dddddd'
+                  icon:
+                    - color: '#aaaaaa'
+                state:
+                  - value: 'on'
+                    styles:
+                      card:
+                        - background-color: '#e4e6eb'
+                      icon:
+                        - color: '#f39c12'
+                      name:
+                        - color: '#1a1a1a'
+                      state:
+                        - color: '#555555'
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if is_state('light.mmd', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.stairs
+                name: מדרגות
+                icon: mdi:ceiling-light
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/stairs_lights_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.stairs', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.balcon
+                name: מרפסת
+                icon: mdi:coach-lamp
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/balcony_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.balcon', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.pool
+                name: בריכה
+                icon: mdi:light-flood-down
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/pool_view.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.pool', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.pardes
+                name: פרדס
+                icon: mdi:lightbulb-on
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/pardes_lights_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.pardes', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.pergola
+                name: פרגולה
+                icon: mdi:lightbulb-on
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/pergola_light_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.pergola', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:button-card
+                entity: light.entrence_path
+                name: שביל כניסה
+                icon: mdi:lightbulb-on
+                aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - border-radius: 18px
+                    - padding: 12px
+                  name:
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
+                  state:
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#000000'
+                        - text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5)
+                  - value: 'on'
+                    styles:
+                      card:
+                        - filter: brightness(1.15) contrast(1.1)
+                      state:
+                        - color: '#f39c12'
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/entrence_path_light.jpeg') center / cover no-repeat !important;
+                      {% if is_state('light.entrence_path', 'on') %}
+                        border: 2px solid #f39c12 !important;
+                        box-shadow: 0 0 8px 1px rgba(243, 156, 18, 0.95),
+                                    0 0 22px 5px rgba(243, 156, 18, 0.75) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
             grid_options:
               columns: 12
               rows: auto
@@ -472,9 +1210,11 @@ views:
             cards:
               - type: custom:button-card
                 entity: cover.living_room
-                name: תריס סלון
-                icon: mdi:window-shutter
+                name: סלון
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -483,30 +1223,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: closed
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#dddddd'
                   - value: open
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#2980b9'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/living_room_shutter.jpeg') center / cover no-repeat !important;
+                      {% if is_state('cover.living_room', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.kitchen_front
-                name: מטבח חזית
+                name: מטבח
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -515,30 +1276,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: closed
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#dddddd'
                   - value: open
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#2980b9'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/kitchen_front_shutter_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('cover.kitchen_front', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.kitchen_side
-                name: מטבח צד
+                name: מטבח
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -547,30 +1329,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: closed
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#dddddd'
                   - value: open
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#2980b9'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/kitchen_side_shutter_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('cover.kitchen_side', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.kitchenette
                 name: מטבחון
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -579,30 +1382,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: closed
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#dddddd'
                   - value: open
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#2980b9'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/kitchenette_shutter_2.jpeg') center / cover no-repeat !important;
+                      {% if is_state('cover.kitchenette', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.perents_left
-                name: הורים שמאל
+                name: הורים
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -611,30 +1435,51 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: closed
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#dddddd'
                   - value: open
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#2980b9'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/parents_left_sutter.jpeg') center / cover no-repeat !important;
+                      {% if is_state('cover.perents_left', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.perents_right
-                name: הורים ימין
+                name: הורים
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_icon: false
+                show_state: true
+                show_name: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -643,30 +1488,50 @@ views:
                   card:
                     - border-radius: 18px
                     - padding: 12px
-                    - background-color: rgba(255, 255, 255, 0.08)
                   name:
-                    - font-size: 13px
-                    - font-weight: 600
+                    - font-size: 14px
+                    - font-weight: 700
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7)
                   state:
-                    - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - font-size: 12px
+                    - font-weight: 600
+                    - color: '#ffffff'
+                    - text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9)
                 state:
+                  - value: closed
+                    styles:
+                      card:
+                        - filter: brightness(0.85) contrast(1.05)
+                      state:
+                        - color: '#dddddd'
                   - value: open
                     styles:
                       card:
-                        - background-color: '#e4e6eb'
-                      icon:
-                        - color: '#2980b9'
-                      name:
-                        - color: '#1a1a1a'
+                        - filter: brightness(1.15) contrast(1.1)
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/local/parents_right_sutter.jpeg') center / cover no-repeat !important;
+                      {% if is_state('cover.perents_right', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.amit
-                name: תריס עמית
+                name: עמית
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_state: true
+                show_icon: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -679,10 +1544,12 @@ views:
                   name:
                     - font-size: 13px
                     - font-weight: 600
+                    - color: '#ffffff'
                   state:
                     - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - color: '#dddddd'
+                  icon:
+                    - color: '#aaaaaa'
                 state:
                   - value: open
                     styles:
@@ -693,12 +1560,27 @@ views:
                       name:
                         - color: '#1a1a1a'
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if is_state('cover.amit', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:button-card
                 entity: cover.noam
-                name: תריס נועם
+                name: נועם
                 icon: mdi:window-shutter
                 aspect_ratio: 1/1
+                show_state: true
+                show_icon: true
                 tap_action:
                   action: toggle
                 hold_action:
@@ -711,10 +1593,12 @@ views:
                   name:
                     - font-size: 13px
                     - font-weight: 600
+                    - color: '#ffffff'
                   state:
                     - font-size: 11px
-                show_state: true
-                show_icon: true
+                    - color: '#dddddd'
+                  icon:
+                    - color: '#aaaaaa'
                 state:
                   - value: open
                     styles:
@@ -725,7 +1609,20 @@ views:
                       name:
                         - color: '#1a1a1a'
                       state:
-                        - color: '#555555'
+                        - color: '#2980b9'
+                        - font-weight: 700
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if is_state('cover.noam', 'open') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
             grid_options:
               columns: 12
               rows: auto
@@ -751,6 +1648,18 @@ views:
                   - cool
                   - heat
                   - fan_only
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if not is_state('climate.9424b86f1bf2', 'off') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
               - type: custom:mushroom-climate-card
                 entity: climate.9424b86f5e74
                 name: חדר נועם
@@ -760,6 +1669,18 @@ views:
                   - cool
                   - heat
                   - fan_only
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if not is_state('climate.9424b86f5e74', 'off') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
             grid_options:
               columns: 12
               rows: auto
@@ -774,6 +1695,18 @@ views:
                   - cool
                   - heat
                   - fan_only
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if not is_state('climate.9424b88023c1', 'off') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
             grid_options:
               columns: 6
               rows: auto
@@ -791,3 +1724,20 @@ views:
           - type: weather-forecast
             entity: weather.forecast_home
             forecast_type: daily
+    background:
+      opacity: 20
+      alignment: center
+      size: contain
+      repeat: repeat
+      attachment: fixed
+      image:
+        media_content_id: media-source://image_upload/43df451c2c9305f1818b224990dc589a
+        media_content_type: image/jpeg
+        metadata:
+          title: 20260314_150743.jpg
+          thumbnail: /api/image/serve/43df451c2c9305f1818b224990dc589a/256x256
+          media_class: image
+          navigateIds:
+            - {}
+            - media_content_type: app
+              media_content_id: media-source://image_upload
