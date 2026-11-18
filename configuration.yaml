@@ -15,7 +15,50 @@ input_boolean:
     icon: mdi:cog
 
 mqtt:
+  climate:
+    - name: "מחמם מים על גז"
+      unique_id: "chromagen_water_heater_climate"
+      icon: "mdi:water-boiler"
+      availability_topic: "water_heater/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+      mode_state_topic: "water_heater/state"
+      mode_state_template: "{{ value_json.mode }}"
+      modes:
+        - "off"
+        - "heat"
+      mode_command_topic: "water_heater/climate/mode/set"
+      action_topic: "water_heater/state"
+      action_template: "{{ value_json.action }}"
+      current_temperature_topic: "water_heater/state"
+      current_temperature_template: "{{ value_json.outlet_temp }}"
+      temperature_state_topic: "water_heater/state"
+      temperature_state_template: "{{ value_json.target_temp }}"
+      temperature_command_topic: "water_heater/climate/temp/set"
+      min_temp: 35
+      max_temp: 70
+      temp_step: 1
+      temperature_unit: "C"
+      precision: 1.0
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+        name: "מחמם מים כרומגן"
+        manufacturer: "Chromagen"
+        model: "Gas Water Heater PLC Controller"
+
   binary_sensor:
+    - name: "מחמם מים - מבער דולק"
+      unique_id: "chromagen_burner_active"
+      state_topic: "water_heater/state"
+      value_template: "{{ value_json.is_heating }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: heat
+      icon: "mdi:fireplace"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
     - name: "Solar Heating Pump State"
       unique_id: solar_heating_pump_state
       state_topic: "pool/heating/pump_state"
@@ -91,7 +134,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:speedometer"
 
-    # Target temp (sMAX) for solar controller
     - name: "Solar Target Temp (sMAX)"
       unique_id: pool_heating_smax_input
       state_topic: "pool/heating/sMAX"
@@ -106,7 +148,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:thermometer-cog"
 
-    # tDEL - delay time before checking (minutes)
     - name: "Solar tDEL"
       unique_id: pool_heating_tdel_input
       state_topic: "pool/heating/tDEL"
@@ -121,7 +162,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:timer-sand"
 
-    # tON - minimum pump ON time (minutes)
     - name: "Solar tON"
       unique_id: pool_heating_ton_input
       state_topic: "pool/heating/tON"
@@ -136,7 +176,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:timer-play-outline"
 
-    # tOFF - minimum pump OFF time (minutes)
     - name: "Solar tOFF"
       unique_id: pool_heating_toff_input
       state_topic: "pool/heating/tOFF"
@@ -151,7 +190,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:timer-stop-outline"
 
-    # DT_O - temperature diff to switch ON (°C)
     - name: "Solar DT_O"
       unique_id: pool_heating_dto_input
       state_topic: "pool/heating/DT_O"
@@ -166,7 +204,6 @@ mqtt:
       payload_not_available: "offline"
       icon: "mdi:delta"
 
-    # DT_F - temperature diff to switch OFF (°C)
     - name: "Solar DT_F"
       unique_id: pool_heating_dtf_input
       state_topic: "pool/heating/DT_F"
@@ -182,6 +219,15 @@ mqtt:
       icon: "mdi:delta"
 
   button:
+    - name: "אתחול בקר מחמם מים"
+      unique_id: "chromagen_esp32_restart"
+      command_topic: "water_heater/control/esp_reset/set"
+      payload_press: "RESTART"
+      icon: "mdi:restart"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
     - name: "Pool Heater Save Config"
       unique_id: pool_heater_save_config
       command_topic: "pool/heating/save"
@@ -237,6 +283,69 @@ mqtt:
       icon: "mdi:tune"
 
   sensor:
+    - name: "מחמם מים - טמפרטורת יציאה"
+      unique_id: "chromagen_outlet_temp"
+      state_topic: "water_heater/state"
+      value_template: "{{ value_json.outlet_temp }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      icon: "mdi:thermometer-water"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
+    - name: "מחמם מים - טמפרטורת כניסה"
+      unique_id: "chromagen_inlet_temp"
+      state_topic: "water_heater/state"
+      value_template: "{{ value_json.inlet_temp }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      icon: "mdi:thermometer-chevron-down"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
+    - name: "מחמם מים - ספיקת מים"
+      unique_id: "chromagen_flow_rate"
+      state_topic: "water_heater/state"
+      value_template: "{{ value_json.flow_rate }}"
+      unit_of_measurement: "L/min"
+      state_class: measurement
+      icon: "mdi:water-pump"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
+    - name: "מחמם מים - עוצמת מבער"
+      unique_id: "chromagen_burner_power"
+      state_topic: "water_heater/state"
+      value_template: "{{ value_json.burner_power }}"
+      unit_of_measurement: "%"
+      state_class: measurement
+      icon: "mdi:fire"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
+    - name: "מחמם מים - סטטוס תקלה"
+      unique_id: "chromagen_error_status"
+      state_topic: "water_heater/state"
+      value_template: "{{ value_json.error_text }}"
+      icon: "mdi:alert-circle-outline"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
+    - name: "מחמם מים - תעבורת UART גולמית"
+      unique_id: "chromagen_uart_raw_hex"
+      state_topic: "water_heater/uart/raw_hex"
+      icon: "mdi:serial-port"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
     - name: "Pool Pump Power Consumption"
       unique_id: pool_pump_power_watts
       state_topic: "pool/pump/power_watts"

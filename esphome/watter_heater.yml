@@ -27,10 +27,11 @@ wifi:
     password: "v0HlVjNfzx05"
 
 captive_portal:
+
 uart:
   id: uart_bus
   rx_pin: GPIO16
-  baud_rate: 9600
+  baud_rate: 4800
   debug:
     direction: RX
     dummy_receiver: true
@@ -38,3 +39,49 @@ uart:
       timeout: 50ms
     sequence:
       - lambda: UARTDebug::log_hex(direction, bytes, ':');
+
+# יציאות GPIO למיתוג הטרנזיסטורים (מוסתרות מ-Home Assistant למניעת לחיצה רציפה)
+switch:
+  - platform: gpio
+    pin: GPIO18
+    id: button_power_pin
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO19
+    id: button_up_pin
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    pin: GPIO21
+    id: button_down_pin
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+# כפתורי לחיצה רגעיים (150ms) שיופיעו ב-Home Assistant
+button:
+  - platform: template
+    name: "Water Heater Power"
+    icon: "mdi:power"
+    on_press:
+      - switch.turn_on: button_power_pin
+      - delay: 150ms
+      - switch.turn_off: button_power_pin
+
+  - platform: template
+    name: "Water Heater Temp Up"
+    icon: "mdi:chevron-up"
+    on_press:
+      - switch.turn_on: button_up_pin
+      - delay: 150ms
+      - switch.turn_off: button_up_pin
+
+  - platform: template
+    name: "Water Heater Temp Down"
+    icon: "mdi:chevron-down"
+    on_press:
+      - switch.turn_on: button_down_pin
+      - delay: 150ms
+      - switch.turn_off: button_down_pin
