@@ -1684,31 +1684,62 @@ views:
             grid_options:
               columns: 12
               rows: auto
-          - type: horizontal-stack
-            cards:
-              - type: custom:mushroom-climate-card
-                entity: climate.9424b88023c1
-                name: חדר הורים
-                show_temperature_control: true
-                hvac_modes:
-                  - 'off'
-                  - cool
-                  - heat
-                  - fan_only
-                card_mod:
-                  style: |
-                    ha-card {
-                      {% if not is_state('climate.9424b88023c1', 'off') %}
-                        border: 2px solid #2980b9 !important;
-                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
-                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
-                      {% else %}
-                        border: none !important;
-                        box-shadow: none !important;
-                      {% endif %}
-                    }
+          - type: custom:mushroom-climate-card
+            entity: climate.9424b88023c1
+            name: חדר הורים
+            show_temperature_control: true
+            hvac_modes:
+              - 'off'
+              - cool
+              - heat
+              - fan_only
+            card_mod:
+              style: |
+                ha-card {
+                  {% if not is_state('climate.9424b88023c1', 'off') %}
+                    border: 2px solid #2980b9 !important;
+                    box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                  {% else %}
+                    border: none !important;
+                    box-shadow: none !important;
+                  {% endif %}
+                }
             grid_options:
               columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: 🔥 אנרגיה
+            subtitle: ''
+            card_mod:
+              style: |
+                .title {
+                  font-size: 20px !important;
+                  font-weight: 900 !important;
+                }
+          - type: custom:mushroom-climate-card
+            entity: climate.mkhmm_mym_krvmgn_mkhmm_mym_l_gz
+            name: חימום מים
+            show_temperature_control: true
+            hvac_modes:
+              - 'off'
+              - heat
+            card_mod:
+              style: |
+                ha-card {
+                  {% if not is_state('climate.mkhmm_mym_krvmgn_mkhmm_mym_l_gz', 'off') %}
+                    border: 2px solid #e67e22 !important;
+                    box-shadow: 0 0 8px 1px rgba(230, 126, 34, 0.95),
+                                0 0 24px 6px rgba(230, 126, 34, 0.8) !important;
+                  {% else %}
+                    border: none !important;
+                    box-shadow: none !important;
+                  {% endif %}
+                }
+            grid_options:
+              columns: 12
               rows: auto
       - type: grid
         cards:
