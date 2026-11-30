@@ -1,0 +1,137 @@
+# 1. שליחת כל הערכים המעודכנים לבקר וביצוע SAVE
+- id: pool_apply_heating_settings
+  alias: "Pool - Apply Heating Settings"
+  trigger:
+    - platform: state
+      entity_id: button.pool_heater_save_config
+  action:
+    - service: number.set_value
+      target:
+        entity_id: number.solar_tdel
+      data:
+        value: "{{ states('input_number.pool_pending_tdel') | float }}"
+    - service: number.set_value
+      target:
+        entity_id: number.solar_ton
+      data:
+        value: "{{ states('input_number.pool_pending_ton') | float }}"
+    - service: number.set_value
+      target:
+        entity_id: number.solar_toff
+      data:
+        value: "{{ states('input_number.pool_pending_toff') | float }}"
+    - service: number.set_value
+      target:
+        entity_id: number.solar_dt_o
+      data:
+        value: "{{ states('input_number.pool_pending_dto') | float }}"
+    - service: number.set_value
+      target:
+        entity_id: number.solar_dt_f
+      data:
+        value: "{{ states('input_number.pool_pending_dtf') | float }}"
+    - delay: "00:00:01"
+    # שליחת פקודת שמירה לזיכרון ה-EEPROM של הנאנו
+    - service: mqtt.publish
+      data:
+        topic: "pool/heating/save"
+        payload: "SAVE"
+
+# 2. סנכרון ראשוני: כשהבקר מעביר את ערכיו האמיתיים, סנכרן את הסליידרים של הממשק
+- id: pool_sync_heating_settings_from_device
+  alias: "Pool - Sync Heating Settings From Device"
+  trigger:
+    - platform: state
+      entity_id:
+        - number.solar_tdel
+        - number.solar_ton
+        - number.solar_toff
+        - number.solar_dt_o
+        - number.solar_dt_f
+  action:
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.pool_pending_tdel
+      data:
+        value: "{{ states('number.solar_tdel') | float(1.0) }}"
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.pool_pending_ton
+      data:
+        value: "{{ states('number.solar_ton') | float(8.0) }}"
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.pool_pending_toff
+      data:
+        value: "{{ states('number.solar_toff') | float(3.0) }}"
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.pool_pending_dto
+      data:
+        value: "{{ states('number.solar_dt_o') | float(8.0) }}"
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.pool_pending_dtf
+      data:
+        value: "{{ states('number.solar_dt_f') | float(2.0) }}"
+
+# 3. התראה על תקלה במחמם המים (Chromagen)
+- id: water_heater_error_alert
+  alias: "מחמם מים - התראת תקלה"
+  description: "שולח התראה לנייד ולהתראות Home Assistant כאשר מתקבלת תקלה ממחמם המים, כולל פירוש הקוד והקשר."
+  mode: single
+  max_exceeded: silent
+  trigger:
+    - platform: mqtt
+      topic: "water_heater/state"
+  condition:
+    - condition: template
+      value_template: "{{ trigger.payload_json is defined and (trigger.payload_json.error_code | int(0)) != 0 }}"
+  action:
+    - variables:
+        err_code: "{{ trigger.payload_json.error_code | int(0) }}"
+        err_hex: "{{ '0x%02X' | format(err_code) }}"
+        err_text: "{{ trigger.payload_json.error_text | default('תקלה לא ידועה') }}"
+        outlet_temp: "{{ trigger.payload_json.outlet_temp | default('?') }}"
+        target_temp: "{{ trigger.payload_json.target_temp | default('?') }}"
+        err_context: >-
+          {% if err_code == 147 %}
+            תקלה C0 (E1) — כשל הצתה או אובדן להבה. מומלץ לבדוק את אספקת הגז (בלון/ברז גז) ולנסות לכבות ולהדליק את המחמם.
+          {% else %}
+            קוד תקלה {{ err_hex }} ({{ err_text }}). מומלץ לבדוק את תצוגת השלט ואת לוג ה-UART בפורטל הבקר.
+          {% endif %}
+    - service: persistent_notification.create
+      data:
+        notification_id: "chromagen_water_heater_error"
+        title: "🚨 תקלה במחמם המים: {{ err_text }}"
+        message: >-
+          {{ err_context }}
+          (קוד: {{ err_hex }} | טמפ' יציאה: {{ outlet_temp }}°C | יעד: {{ target_temp }}°C)
+    - service: notify.notify
+      data:
+        title: "🚨 תקלה במחמם המים: {{ err_text }}"
+        message: >-
+          {{ err_context }}
+          (טמפ' יציאה: {{ outlet_temp }}°C, יעד: {{ target_temp }}°C)
+        data:
+          ttl: 0
+          priority: high
+          importance: high
+          channel: "Water_Heater_Alerts"
+          push:
+            sound:
+              name: "default"
+              critical: 1
+              volume: 1.0
+    - wait_for_trigger:
+        - platform: mqtt
+          topic: "water_heater/state"
+          payload: "0"
+          value_template: "{{ value_json.error_code | int(0) }}"
+    - service: persistent_notification.dismiss
+      data:
+        notification_id: "chromagen_water_heater_error"
+    - service: notify.notify
+      data:
+        title: "✅ מחמם המים חזר לפעולה תקינה"
+        message: "התקלה במחמם המים ({{ err_text }}) נפתרה והמערכת תקינה."

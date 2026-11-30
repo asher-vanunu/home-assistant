@@ -1,0 +1,42 @@
+id: '1792007835582'
+alias: "התראת דליפת מים - כל החיישנים"
+description: "התראה קריטית חוזרת בנייד על פי החיישן שנרטב"
+trigger:
+  - platform: state
+    entity_id:
+      - binary_sensor.childrens_shower_water_leak
+      - binary_sensor.kitchen_water_leak
+      - binary_sensor.parents_shower_water_leak
+      - binary_sensor.toilet_water_leak
+      - binary_sensor.laundry_water_leak
+    to: "on"
+condition: []
+action:
+  - repeat:
+      sequence:
+        - action: notify.notify  # ניתן להחליף ב-notify.mobile_app_<device_name> למכשיר ספציפי
+          data:
+            title: "🚨 זוהתה דליפת מים!"
+            message: >-
+              זוהתה רטיבות ב: {{ trigger.to_state.name | default('חיישן מים') }}! יש לבדוק מיד.
+            data:
+              # הגדרות עדיפות קריטית לאנדרואיד
+              ttl: 0
+              priority: high
+              importance: high
+              channel: "Emergency_Water"
+              # הגדרות עדיפות קריטית ל-iOS
+              push:
+                sound:
+                  name: "default"
+                  critical: 1
+                  volume: 1.0
+        # מרווח זמן של 2 דקות בין התראות חוזרות
+        - delay:
+            minutes: 2
+      until:
+        # הלולאה נעצרת ברגע שהחיישן שהפעיל את הטריגר חוזר למצב יבש (off)
+        - condition: template
+          value_template: "{{ is_state(trigger.entity_id, 'off') }}"
+mode: parallel
+max: 5

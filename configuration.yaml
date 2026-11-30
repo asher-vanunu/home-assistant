@@ -59,6 +59,18 @@ mqtt:
       device:
         identifiers: ["chromagen_water_heater_esp32"]
 
+    - name: "מחמם מים - תקלה פעילה"
+      unique_id: "chromagen_error_active"
+      state_topic: "water_heater/state"
+      value_template: "{{ 'ON' if (value_json.error_code | int(0)) != 0 else 'OFF' }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: problem
+      icon: "mdi:alert"
+      availability_topic: "water_heater/status"
+      device:
+        identifiers: ["chromagen_water_heater_esp32"]
+
     - name: "Solar Heating Pump State"
       unique_id: solar_heating_pump_state
       state_topic: "pool/heating/pump_state"
