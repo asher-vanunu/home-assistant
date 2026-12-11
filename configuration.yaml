@@ -46,7 +46,61 @@ mqtt:
         manufacturer: "Chromagen"
         model: "Gas Water Heater PLC Controller"
 
+    - name: "מזגן מיני מרכזי אלקטרה"
+      unique_id: "electra_ac_climate"
+      icon: "mdi:air-conditioner"
+      availability_topic: "ac/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+      mode_state_topic: "ac/state"
+      mode_state_template: "{{ value_json.mode }}"
+      modes:
+        - "off"
+        - "cool"
+        - "heat"
+        - "dry"
+        - "fan_only"
+        - "auto"
+      mode_command_topic: "ac/climate/mode/set"
+      action_topic: "ac/state"
+      action_template: "{{ value_json.action }}"
+      current_temperature_topic: "ac/state"
+      current_temperature_template: "{{ value_json.room_temp }}"
+      temperature_state_topic: "ac/state"
+      temperature_state_template: "{{ value_json.target_temp }}"
+      temperature_command_topic: "ac/climate/temp/set"
+      fan_mode_state_topic: "ac/state"
+      fan_mode_state_template: "{{ value_json.fan_mode }}"
+      fan_modes:
+        - "auto"
+        - "low"
+        - "medium"
+        - "high"
+      fan_mode_command_topic: "ac/climate/fan/set"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      temperature_unit: "C"
+      precision: 1.0
+      device:
+        identifiers: ["electra_ac_esp32"]
+        name: "בקר מזגן אלקטרה"
+        manufacturer: "Electra"
+        model: "EMDB 35 IR Controller (AIRWELL)"
+
   binary_sensor:
+    - name: "מזגן אלקטרה - נורית הפעלה"
+      unique_id: "electra_ac_oper_led"
+      state_topic: "ac/state"
+      value_template: "{{ value_json.is_on }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: running
+      icon: "mdi:led-on"
+      availability_topic: "ac/status"
+      device:
+        identifiers: ["electra_ac_esp32"]
+
     - name: "מחמם מים - מבער דולק"
       unique_id: "chromagen_burner_active"
       state_topic: "water_heater/state"
@@ -83,6 +137,34 @@ mqtt:
       icon: "mdi:pump"
 
   switch:
+    - name: "מזגן אלקטרה - הפעלה"
+      unique_id: "electra_ac_power_switch"
+      state_topic: "ac/state"
+      value_template: "{{ value_json.is_on }}"
+      command_topic: "ac/power/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      availability_topic: "ac/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+      icon: "mdi:power"
+      device:
+        identifiers: ["electra_ac_esp32"]
+
+    - name: "מזגן אלקטרה - מצב I Feel"
+      unique_id: "electra_ac_ifeel_switch"
+      state_topic: "ac/state"
+      value_template: "{{ value_json.ifeel }}"
+      command_topic: "ac/ifeel/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      availability_topic: "ac/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+      icon: "mdi:thermometer-check"
+      device:
+        identifiers: ["electra_ac_esp32"]
+
     - name: "Pool Pump Power"
       unique_id: pool_pump_power_switch
       state_topic: "pool/pump/state"
@@ -231,6 +313,15 @@ mqtt:
       icon: "mdi:delta"
 
   button:
+    - name: "מזגן אלקטרה - סנכרון מצב (היפוך)"
+      unique_id: "electra_ac_sync_flip_btn"
+      command_topic: "ac/power/sync_flip"
+      payload_press: "FLIP"
+      icon: "mdi:sync"
+      availability_topic: "ac/status"
+      device:
+        identifiers: ["electra_ac_esp32"]
+
     - name: "אתחול בקר מחמם מים"
       unique_id: "chromagen_esp32_restart"
       command_topic: "water_heater/control/esp_reset/set"
@@ -269,6 +360,23 @@ mqtt:
       entity_category: "config"
 
   select:
+    - name: "מזגן אלקטרה - מצב עבודה"
+      unique_id: "electra_ac_mode_select"
+      command_topic: "ac/mode_select/set"
+      state_topic: "ac/state"
+      value_template: "{{ value_json.active_mode }}"
+      options:
+        - "cool"
+        - "dry"
+        - "auto"
+        - "heat"
+      availability_topic: "ac/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+      icon: "mdi:hvac"
+      device:
+        identifiers: ["electra_ac_esp32"]
+
     - name: "Pool Pump Mode"
       unique_id: pool_pump_mode_select
       command_topic: "pool/pump/set_mode"
