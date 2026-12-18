@@ -1640,6 +1640,53 @@ views:
           - type: horizontal-stack
             cards:
               - type: custom:mushroom-climate-card
+                entity: climate.electra_central_ac
+                name: מיני מרכזי
+                show_temperature_control: true
+                hvac_modes:
+                  - 'off'
+                  - cool
+                  - heat
+                  - fan_only
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if not is_state('climate.electra_central_ac', 'off') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+              - type: custom:mushroom-climate-card
+                entity: climate.9424b88023c1
+                name: חדר הורים
+                show_temperature_control: true
+                hvac_modes:
+                  - 'off'
+                  - cool
+                  - heat
+                  - fan_only
+                card_mod:
+                  style: |
+                    ha-card {
+                      {% if not is_state('climate.9424b88023c1', 'off') %}
+                        border: 2px solid #2980b9 !important;
+                        box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
+                                    0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
+                      {% else %}
+                        border: none !important;
+                        box-shadow: none !important;
+                      {% endif %}
+                    }
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: horizontal-stack
+            cards:
+              - type: custom:mushroom-climate-card
                 entity: climate.9424b86f1bf2
                 name: חדר עמית
                 show_temperature_control: true
@@ -1683,55 +1730,6 @@ views:
                     }
             grid_options:
               columns: 12
-              rows: auto
-          - type: custom:mushroom-climate-card
-            entity: climate.9424b88023c1
-            name: חדר הורים
-            show_temperature_control: true
-            hvac_modes:
-              - 'off'
-              - cool
-              - heat
-              - fan_only
-            card_mod:
-              style: |
-                ha-card {
-                  {% if not is_state('climate.9424b88023c1', 'off') %}
-                    border: 2px solid #2980b9 !important;
-                    box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
-                                0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
-                  {% else %}
-                    border: none !important;
-                    box-shadow: none !important;
-                  {% endif %}
-                }
-            grid_options:
-              columns: 6
-              rows: auto
-          - type: custom:mushroom-climate-card
-            entity: climate.electra_central_ac
-            name: מיני מרכזי
-            show_temperature_control: true
-            hvac_modes:
-              - 'off'
-              - cool
-              - heat
-              - dry
-              - auto
-            card_mod:
-              style: |
-                ha-card {
-                  {% if not is_state('climate.electra_central_ac', 'off') %}
-                    border: 2px solid #2980b9 !important;
-                    box-shadow: 0 0 8px 1px rgba(41, 128, 185, 0.95),
-                                0 0 24px 6px rgba(41, 128, 185, 0.8) !important;
-                  {% else %}
-                    border: none !important;
-                    box-shadow: none !important;
-                  {% endif %}
-                }
-            grid_options:
-              columns: 6
               rows: auto
       - type: grid
         cards:
@@ -1777,6 +1775,23 @@ views:
                   font-size: 20px !important;
                   font-weight: 900 !important;
                 }
+          - type: custom:mushroom-template-card
+            entity: sensor.main_temperature_meter
+            primary: >-
+              {{ states('sensor.main_temperature_meter') }}°C  |  {{ states('sensor.main_humidity_meter') }}%
+            secondary: טמפרטורה ולחות בבית
+            icon: mdi:home-thermometer-outline
+            icon_color: >-
+              {% set t = states('sensor.main_temperature_meter') | float(22) %}
+              {% if t >= 27 %}red
+              {% elif t >= 23 %}orange
+              {% elif t <= 18 %}cyan
+              {% else %}green{% endif %}
+            tap_action:
+              action: more-info
+            grid_options:
+              columns: 12
+              rows: auto
           - type: weather-forecast
             entity: weather.forecast_home
             forecast_type: daily
